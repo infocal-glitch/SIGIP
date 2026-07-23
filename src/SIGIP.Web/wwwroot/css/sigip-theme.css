@@ -1,0 +1,195 @@
+/* ============================================================
+   SIGIP - Design System
+   Dark Mode + Glassmorphism + Neon Blue
+   Inspirado en Fluent Design / GitHub / Notion / Linear / Vercel / Azure Portal
+   ============================================================ */
+
+:root {
+  --sigip-bg: #0a0e17;
+  --sigip-bg-elevated: #0f1420;
+  --sigip-surface: rgba(255, 255, 255, 0.04);
+  --sigip-surface-hover: rgba(255, 255, 255, 0.07);
+  --sigip-border: rgba(255, 255, 255, 0.08);
+  --sigip-border-strong: rgba(255, 255, 255, 0.14);
+
+  --sigip-text-primary: #e6ebf5;
+  --sigip-text-secondary: #8b95a7;
+  --sigip-text-muted: #5a6478;
+
+  --sigip-neon: #0ea5e9;
+  --sigip-neon-glow: rgba(14, 165, 233, 0.45);
+  --sigip-neon-soft: rgba(14, 165, 233, 0.12);
+  --sigip-accent-purple: #8b5cf6;
+  --sigip-accent-green: #10b981;
+  --sigip-accent-amber: #f59e0b;
+  --sigip-accent-red: #ef4444;
+
+  --sigip-radius-sm: 8px;
+  --sigip-radius-md: 14px;
+  --sigip-radius-lg: 20px;
+
+  --sigip-shadow-glow: 0 0 24px var(--sigip-neon-glow);
+  --sigip-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --sigip-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(14, 165, 233, 0.08), transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.06), transparent 40%),
+    var(--sigip-bg);
+  color: var(--sigip-text-primary);
+  font-family: var(--sigip-font);
+  min-height: 100vh;
+}
+
+/* ===== Glassmorphism card ===== */
+.glass-card {
+  background: var(--sigip-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--sigip-border);
+  border-radius: var(--sigip-radius-md);
+  transition: var(--sigip-transition);
+}
+.glass-card:hover {
+  border-color: var(--sigip-border-strong);
+  background: var(--sigip-surface-hover);
+}
+
+/* ===== Layout ===== */
+.sigip-shell { display: flex; min-height: 100vh; }
+
+.sigip-sidebar {
+  width: 264px;
+  flex-shrink: 0;
+  background: var(--sigip-bg-elevated);
+  border-right: 1px solid var(--sigip-border);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sigip-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 22px 10px;
+}
+.sigip-brand-mark {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--sigip-neon), var(--sigip-accent-purple));
+  box-shadow: var(--sigip-shadow-glow);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; color: white; font-size: 15px;
+}
+.sigip-brand-text { font-weight: 600; font-size: 15px; letter-spacing: 0.3px; }
+.sigip-brand-sub { font-size: 11px; color: var(--sigip-text-muted); }
+
+.nav-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--sigip-radius-sm);
+  color: var(--sigip-text-secondary);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: var(--sigip-transition);
+}
+.nav-link:hover { background: var(--sigip-surface-hover); color: var(--sigip-text-primary); }
+.nav-link.active {
+  background: var(--sigip-neon-soft);
+  color: var(--sigip-neon);
+  box-shadow: inset 0 0 0 1px rgba(14, 165, 233, 0.25);
+}
+
+.sigip-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+.sigip-topbar {
+  height: 60px;
+  border-bottom: 1px solid var(--sigip-border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px;
+  background: rgba(10, 14, 23, 0.6);
+  backdrop-filter: blur(12px);
+}
+
+.sigip-content { padding: 28px; flex: 1; }
+
+/* ===== Buttons ===== */
+.btn-neon {
+  background: linear-gradient(135deg, var(--sigip-neon), #0284c7);
+  color: white; border: none;
+  padding: 10px 18px;
+  border-radius: var(--sigip-radius-sm);
+  font-weight: 600; font-size: 13.5px;
+  cursor: pointer;
+  transition: var(--sigip-transition);
+  box-shadow: 0 0 0 rgba(14, 165, 233, 0);
+}
+.btn-neon:hover { box-shadow: var(--sigip-shadow-glow); transform: translateY(-1px); }
+
+.btn-ghost {
+  background: var(--sigip-surface);
+  color: var(--sigip-text-primary);
+  border: 1px solid var(--sigip-border);
+  padding: 10px 18px;
+  border-radius: var(--sigip-radius-sm);
+  font-weight: 500; font-size: 13.5px;
+  cursor: pointer;
+  transition: var(--sigip-transition);
+}
+.btn-ghost:hover { background: var(--sigip-surface-hover); border-color: var(--sigip-border-strong); }
+
+/* ===== Inputs ===== */
+.input-glass {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--sigip-border);
+  border-radius: var(--sigip-radius-sm);
+  padding: 11px 14px;
+  color: var(--sigip-text-primary);
+  font-size: 13.5px;
+  transition: var(--sigip-transition);
+}
+.input-glass:focus {
+  outline: none;
+  border-color: var(--sigip-neon);
+  box-shadow: 0 0 0 3px var(--sigip-neon-soft);
+}
+.input-glass::placeholder { color: var(--sigip-text-muted); }
+
+/* ===== KPI Cards ===== */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.kpi-card { padding: 20px; }
+.kpi-value { font-size: 28px; font-weight: 700; margin: 6px 0 2px; }
+.kpi-label { font-size: 12.5px; color: var(--sigip-text-secondary); }
+.kpi-trend { font-size: 12px; font-weight: 600; }
+.kpi-trend.up { color: var(--sigip-accent-green); }
+.kpi-trend.down { color: var(--sigip-accent-red); }
+
+/* ===== Login page ===== */
+.login-shell {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.login-card {
+  width: 100%; max-width: 400px;
+  padding: 36px 32px;
+  animation: fadeUp 0.5s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--sigip-border-strong); border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }

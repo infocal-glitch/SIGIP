@@ -1,0 +1,69 @@
+@page "/"
+@page "/login"
+@using SIGIP.Web.Services
+@inject AuthApiService AuthApi
+@inject NavigationManager Nav
+
+<PageTitle>SIGIP · Iniciar sesión</PageTitle>
+
+<div class="login-shell">
+    <div class="glass-card login-card">
+        <div style="text-align:center; margin-bottom:26px;">
+            <div class="sigip-brand-mark" style="margin:0 auto 14px;">SI</div>
+            <h2 style="margin:0; font-size:20px;">Bienvenido a SIGIP</h2>
+            <p style="color:var(--sigip-text-secondary); font-size:13px; margin-top:6px;">
+                Sistema Integral de Gestión de Inventario Patrimonial
+            </p>
+        </div>
+
+        <EditForm Model="_modelo" OnValidSubmit="IniciarSesionAsync">
+            <div style="margin-bottom:14px;">
+                <label style="font-size:12.5px; color:var(--sigip-text-secondary); display:block; margin-bottom:6px;">Correo electrónico</label>
+                <InputText class="input-glass" @bind-Value="_modelo.Email" placeholder="usuario@institucion.edu.bo" />
+            </div>
+            <div style="margin-bottom:20px;">
+                <label style="font-size:12.5px; color:var(--sigip-text-secondary); display:block; margin-bottom:6px;">Contraseña</label>
+                <InputText class="input-glass" type="password" @bind-Value="_modelo.Password" placeholder="••••••••" />
+            </div>
+
+            @if (!string.IsNullOrEmpty(_error))
+            {
+                <div style="color:var(--sigip-accent-red); font-size:12.5px; margin-bottom:14px;">@_error</div>
+            }
+
+            <button type="submit" class="btn-neon" style="width:100%;" disabled="@_cargando">
+                @(_cargando ? "Ingresando..." : "Ingresar")
+            </button>
+        </EditForm>
+    </div>
+</div>
+
+@code {
+    private readonly LoginModelo _modelo = new();
+    private string? _error;
+    private bool _cargando;
+
+    public class LoginModelo
+    {
+        public string Email { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
+    }
+
+    private async Task IniciarSesionAsync()
+    {
+        _cargando = true;
+        _error = null;
+        try
+        {
+            var exito = await AuthApi.LoginAsync(_modelo.Email, _modelo.Password);
+            if (exito)
+                Nav.NavigateTo("/dashboard");
+            else
+                _error = "Credenciales inválidas. Verifique su correo y contraseña.";
+        }
+        finally
+        {
+            _cargando = false;
+        }
+    }
+}

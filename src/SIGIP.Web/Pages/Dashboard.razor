@@ -1,0 +1,55 @@
+@page "/dashboard"
+@layout MainLayout
+
+<PageTitle>SIGIP · Dashboard</PageTitle>
+
+<div style="margin-bottom:22px;">
+    <h2 style="margin:0 0 4px;">Panel General</h2>
+    <p style="color:var(--sigip-text-secondary); margin:0; font-size:13.5px;">
+        Resumen del inventario patrimonial institucional
+    </p>
+</div>
+
+<div class="kpi-grid" style="margin-bottom:24px;">
+    <div class="glass-card kpi-card">
+        <div class="kpi-label">Total de Bienes</div>
+        <div class="kpi-value">3,482</div>
+        <div class="kpi-trend up">▲ 4.2% este mes</div>
+    </div>
+    <div class="glass-card kpi-card">
+        <div class="kpi-label">Valor Total del Inventario</div>
+        <div class="kpi-value">Bs 8.6M</div>
+        <div class="kpi-trend up">▲ 1.8% este mes</div>
+    </div>
+    <div class="glass-card kpi-card">
+        <div class="kpi-label">Bienes en Mantenimiento</div>
+        <div class="kpi-value">27</div>
+        <div class="kpi-trend down">▼ 3 respecto al mes pasado</div>
+    </div>
+    <div class="glass-card kpi-card">
+        <div class="kpi-label">Préstamos Activos</div>
+        <div class="kpi-value">54</div>
+        <div class="kpi-trend up">▲ 6 nuevos</div>
+    </div>
+</div>
+
+<div class="glass-card" style="padding:22px;">
+    <h3 style="margin:0 0 4px; font-size:15px;">Actividad Reciente</h3>
+    <p style="color:var(--sigip-text-secondary); font-size:12.5px; margin:0 0 16px;">
+        Últimos movimientos registrados en bitácora
+    </p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--sigip-border); font-size:13px;">
+            <span>Bien <strong>MOB-00231</strong> trasladado a Área de Sistemas</span>
+            <span style="color:var(--sigip-text-muted);">hace 12 min</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--sigip-border); font-size:13px;">
+            <span>Nuevo bien registrado: <strong>EQP-00584</strong></span>
+            <span style="color:var(--sigip-text-muted);">hace 1 h</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:10px 0; font-size:13px;">
+            <span>Préstamo aprobado para responsable <strong>J. Pérez</strong></span>
+            <span style="color:var(--sigip-text-muted);">hace 3 h</span>
+        </div>
+    </div>
+</div>
