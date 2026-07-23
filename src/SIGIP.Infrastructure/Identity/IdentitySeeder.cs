@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.DependencyInjection;
 using SIGIP.Application.Common.Constants;
 
 namespace SIGIP.Infrastructure.Identity;
