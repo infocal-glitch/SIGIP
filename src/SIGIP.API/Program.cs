@@ -73,11 +73,21 @@ builder.Services.AddSignalR();
 // ===== CORS (Blazor Web App consumiendo la API) =====
 builder.Services.AddCors(options =>
 {
+    var origenesConfigurados = builder.Configuration["AllowedOrigins"];
     options.AddPolicy("SigipWebPolicy", policy =>
-        policy.WithOrigins(builder.Configuration["AllowedOrigins"]?.Split(',') ?? Array.Empty<string>())
-              .AllowAnyHeader()
-              .AllowAnyMethod()
-              .AllowCredentials());
+    {
+        if (string.IsNullOrWhiteSpace(origenesConfigurados) || origenesConfigurados == "*")
+        {
+            policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
+        }
+        else
+        {
+            policy.WithOrigins(origenesConfigurados.Split(','))
+                  .AllowAnyHeader()
+                  .AllowAnyMethod()
+                  .AllowCredentials();
+        }
+    });
 });
 
 // ===== Controllers + Swagger =====
