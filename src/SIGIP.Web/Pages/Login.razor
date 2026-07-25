@@ -57,7 +57,7 @@
         {
             var exito = await AuthApi.LoginAsync(_modelo.Email, _modelo.Password);
             if (exito)
-                Nav.NavigateTo("/dashboard");
+                Nav.NavigateTo("dashboard");
             else
                 _error = "Credenciales inválidas. Verifique su correo y contraseña.";
         }
