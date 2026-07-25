@@ -1,29 +1,14 @@
-using SIGIP.Web.Components;
+using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using SIGIP.Web.Services;
 
-var builder = WebApplication.CreateBuilder(args);
+var builder = WebAssemblyHostBuilder.CreateDefault(args);
+builder.RootComponents.Add<SIGIP.Web.App>("#app");
+builder.RootComponents.Add<HeadOutlet>("head::after");
 
-builder.Services.AddRazorComponents()
-    .AddInteractiveServerComponents();
+var apiBaseUrl = builder.Configuration["ApiBaseUrl"] ?? "https://sigip-api.onrender.com/";
+if (!apiBaseUrl.EndsWith('/')) apiBaseUrl += "/";
 
-builder.Services.AddHttpClient<AuthApiService>(client =>
-{
-    client.BaseAddress = new Uri(builder.Configuration["ApiBaseUrl"] ?? "https://localhost:7050/");
-});
+builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(apiBaseUrl) });
+builder.Services.AddScoped<AuthApiService>();
 
-var app = builder.Build();
-
-if (!app.Environment.IsDevelopment())
-{
-    app.UseExceptionHandler("/Error");
-    app.UseHsts();
-}
-
-app.UseHttpsRedirection();
-app.UseStaticFiles();
-app.UseAntiforgery();
-
-app.MapRazorComponents<App>()
-    .AddInteractiveServerRenderMode();
-
-app.Run();
+await builder.Build().RunAsync();
