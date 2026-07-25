@@ -1,0 +1,49 @@
+name: Desplegar sitio SIGIP en GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'src/SIGIP.Web/**'
+      - '.github/workflows/deploy-web.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+
+      - name: Instalar .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Compilar el sitio Blazor
+        run: dotnet publish src/SIGIP.Web/SIGIP.Web.csproj -c Release -o publish
+
+      - name: Preparar archivos para GitHub Pages
+        run: |
+          touch publish/wwwroot/.nojekyll
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Subir los archivos compilados
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: publish/wwwroot
+
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
